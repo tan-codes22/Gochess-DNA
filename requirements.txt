@@ -1,0 +1,2 @@
+numpy>=1.22
+certifi>=2023.7.22   # for reliable HTTPS to the Lichess/Chess.com APIs

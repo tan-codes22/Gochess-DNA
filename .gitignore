@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# Generated report artifacts
+report.html
+report.json
+index.html
+
+# Runtime data (user submissions + saved reports)
+reports/
+leads/
+
+# Unrelated projects / junk living in this folder
+_extract_tmp/
+heinzmann-rag/
+
+# Editor / local
+.claude/
+*.log
