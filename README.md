@@ -1,5 +1,7 @@
 # Chess Potential & Weakness Prediction Engine
 
+Demo Link : https://gochess-dna.onrender.com/
+
 A dependency-light (numpy-only) engine that turns a player's game history into
 forward-looking predictions and a personalized improvement plan, then renders
 everything to a self-contained interactive HTML dashboard.
