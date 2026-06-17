@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: gochess-dna
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 run.py --serve --no-open
+    autoDeploy: true

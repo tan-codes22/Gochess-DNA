@@ -228,8 +228,16 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(port: int = 8770) -> None:
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"Gochess Chess DNA running at http://localhost:{port}")
+    # On a host like Render the platform assigns the port via $PORT and the
+    # server must bind all interfaces; locally it stays on localhost:8770.
+    env_port = os.environ.get("PORT")
+    if env_port:
+        port = int(env_port)
+        host = "0.0.0.0"
+    else:
+        host = "127.0.0.1"
+    httpd = ThreadingHTTPServer((host, port), Handler)
+    print(f"Gochess Chess DNA running on {host}:{port}")
     print("Press Ctrl+C to stop.")
     try:
         httpd.serve_forever()

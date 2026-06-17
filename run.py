@@ -48,10 +48,11 @@ def main() -> None:
 
     if args.serve:
         from chess_potential.server import serve
-        try:
-            webbrowser.open(f"http://localhost:{args.port}")
-        except Exception:
-            pass
+        if not args.no_open and "PORT" not in os.environ:
+            try:
+                webbrowser.open(f"http://localhost:{args.port}")
+            except Exception:
+                pass
         serve(port=args.port)
         return
 
